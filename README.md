@@ -207,6 +207,23 @@ GazuRemote/
 
 ---
 
+## Known issues
+
+### Fusion 21.2.1: Savers and Loaders are not updated
+
+Reported by a user: the Gazu filename update of Savers and Loaders does not work in Fusion Studio 21.2.1.
+The user went back to 21.2. The cause is unknown and the problem has not been reproduced yet.
+
+- **Affected code:** `dcc/Fusion/Gazu/Python/gazu_tools/filename_utils.py`, used by `Update All FileName`,
+  `Update Filename` and `Save Comp Version Up`. The studio Fusion setup uses the same logic.
+- **Workaround:** stay on Fusion 21.2, do not install 21.2.1.
+- **Known so far:** the 21.2.1 release notes only mention "multiple scripting improvements". The scripting
+  reference shipped with 21.2.1 still documents `GetToolList`, `GetInput`, `SetInput` and the `Clip` input.
+- **To investigate:** in 21.2.1, open a copy of a comp, run `Gazu > Update All FileName` and save the full
+  text of the Fusion Console.
+
+---
+
 ## License
 
 Internal studio tool. All rights reserved.
