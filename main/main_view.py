@@ -212,6 +212,9 @@ class RemoteMainView(QtWidgets.QMainWindow):
             self.log_to_console(f"Failed to fetch tasks: {all_tasks}", ui_utils.COLOR_ERROR)
             return
 
+        # Drop tasks of canceled ("inactive" in Kitsu) entities: Kitsu still returns them,
+        # flagged with entity_canceled.
+        all_tasks = [t for t in all_tasks if not t.get("entity_canceled")]
         self._all_tasks = all_tasks
 
         # Populate status and task type filter combos

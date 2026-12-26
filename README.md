@@ -207,20 +207,6 @@ GazuRemote/
 
 ---
 
-## Known issues
-
-### Tasks of inactive (canceled) entities appear in the task tree
-
-Shots and assets set to inactive in Kitsu still show up in the task tree. Kitsu keeps returning their
-tasks from both `/persons/<id>/tasks` (`gazu.task.all_tasks_for_person`) and `/data/tasks/open-tasks`,
-and marks them only with `entity_canceled: True`. GazuRemote does not filter on this field yet.
-
-**Fix (not applied yet):** drop the tasks where `entity_canceled` is true right after they are fetched,
-before the filter dropdowns are filled and the task tree is built. The studio Gazu app already does
-this in `main/main_view.py` → `_on_tasks_fetched`.
-
----
-
 ## License
 
 Internal studio tool. All rights reserved.
